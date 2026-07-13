@@ -1,0 +1,38 @@
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="brand" style="color: #EAF5F2;"><span class="brand-pulse">♥</span> <%= clinic.name %></div>
+        <p>Modern appointment booking and digital health records for small clinics — no paper files, no double-bookings.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="/">Home</a>
+        <a href="/doctors">Find a Doctor</a>
+        <a href="/register">Create an Account</a>
+        <a href="/login">Login</a>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p><%= clinic.address %></p>
+        <p><%= clinic.phone %></p>
+        <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>For Clinics</h4>
+        <p>Interested in bringing <%= clinic.name %> to your own clinic? Reach out to discuss onboarding.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <%= new Date().getFullYear() %> <%= clinic.name %>. Built for small clinics, made simple.</p>
+    </div>
+  </footer>
+
+  <% if (currentUser) { %>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>window.CURRENT_USER_ID = <%= currentUser.id %>;</script>
+  <% } %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

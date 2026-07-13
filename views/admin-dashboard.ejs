@@ -1,0 +1,222 @@
+<%- include('partials/header') %>
+
+<div class="container" style="padding-bottom: 40px;">
+<div class="dashboard-header">
+  <div>
+    <h2>Admin Dashboard</h2>
+    <p style="color: var(--color-ink-soft);">Manage doctors, staff, and monitor clinic activity.</p>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <a href="/admin/export/patients" class="btn btn-outline">⬇ Export Patients</a>
+    <a href="/admin/export/appointments" class="btn btn-outline">⬇ Export Appointments</a>
+  </div>
+</div>
+
+<div class="stat-row">
+  <div class="stat-card"><div class="stat-value"><%= stats.total_patients %></div><div class="stat-label">Total Patients</div></div>
+  <div class="stat-card"><div class="stat-value"><%= stats.total_doctors %></div><div class="stat-label">Total Doctors</div></div>
+  <div class="stat-card"><div class="stat-value"><%= stats.confirmed_appts %></div><div class="stat-label">Confirmed Appointments</div></div>
+  <div class="stat-card"><div class="stat-value"><%= stats.today_appts %></div><div class="stat-label">Today's Appointments</div></div>
+</div>
+
+<!-- Feature 9: Analytics charts -->
+<h3 style="margin-bottom: 16px;">Analytics</h3>
+<div class="chart-grid">
+  <div class="chart-card">
+    <h4>Appointments — Last 6 Months</h4>
+    <canvas id="trendChart" height="180"></canvas>
+  </div>
+  <div class="chart-card">
+    <h4>Appointments by Status</h4>
+    <canvas id="statusChart" height="180"></canvas>
+  </div>
+</div>
+<div class="chart-card">
+  <h4>Appointments per Doctor</h4>
+  <canvas id="doctorChart" height="120"></canvas>
+</div>
+
+<div class="tab-nav" style="margin-top: 40px;">
+  <a href="#add-doctor" class="active">Doctors</a>
+  <a href="#add-receptionist">Front Desk Staff</a>
+</div>
+
+<div id="add-doctor">
+  <h3 style="margin-bottom: 16px;">Add New Doctor</h3>
+  <div class="card" style="max-width: 640px; margin-bottom: 32px;">
+    <form action="/doctors/add" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" name="full_name" id="full_name" placeholder="Dr. Kavitha Menon" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" name="phone" id="phone" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Temporary Password</label>
+          <input type="password" name="password" id="password" required minlength="6" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="specialization">Specialization</label>
+          <input type="text" name="specialization" id="specialization" placeholder="e.g. Dermatologist" required />
+        </div>
+        <div class="form-group">
+          <label for="qualification">Qualification</label>
+          <input type="text" name="qualification" id="qualification" placeholder="e.g. MBBS, MD" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="experience_years">Experience (years)</label>
+          <input type="number" name="experience_years" id="experience_years" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="consultation_fee">Consultation Fee (₹)</label>
+          <input type="number" name="consultation_fee" id="consultation_fee" min="0" step="0.01" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="bio">Short Bio</label>
+        <textarea name="bio" id="bio" placeholder="A short professional bio shown to patients"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Add Doctor</button>
+    </form>
+  </div>
+
+  <h3 style="margin-bottom: 16px;">All Doctors</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>Name</th><th>Specialization</th><th>Experience</th><th>Email</th></tr></thead>
+      <tbody>
+        <% doctors.forEach(d => { %>
+          <tr>
+            <td><%= d.full_name %></td>
+            <td><%= d.specialization %></td>
+            <td><%= d.experience_years %> yrs</td>
+            <td><%= d.email %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Feature 15: Receptionist / front-desk staff management -->
+<h3 style="margin-bottom: 16px;">Add Front Desk Staff</h3>
+<div class="card" style="max-width: 480px; margin-bottom: 32px;">
+  <form action="/admin/receptionists/add" method="POST">
+    <div class="form-group">
+      <label for="r_full_name">Full Name</label>
+      <input type="text" name="full_name" id="r_full_name" required />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="r_email">Email</label>
+        <input type="email" name="email" id="r_email" required />
+      </div>
+      <div class="form-group">
+        <label for="r_phone">Phone</label>
+        <input type="tel" name="phone" id="r_phone" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="r_password">Temporary Password</label>
+      <input type="password" name="password" id="r_password" required minlength="6" />
+    </div>
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Add Receptionist</button>
+  </form>
+</div>
+
+<h3 style="margin-bottom: 16px;">Front Desk Staff</h3>
+<div class="table-wrapper">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+    <tbody>
+      <% if (receptionists.length === 0) { %>
+        <tr><td colspan="3" style="text-align: center; color: var(--color-ink-soft);">No front desk staff added yet.</td></tr>
+      <% } %>
+      <% receptionists.forEach(r => { %>
+        <tr>
+          <td><%= r.full_name %></td>
+          <td><%= r.email %></td>
+          <td><%= r.phone %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script>
+  fetch('/admin/analytics-data')
+    .then((r) => r.json())
+    .then((data) => {
+      const tealColor = getComputedStyle(document.documentElement).getPropertyValue('--color-teal-700').trim() || '#0E5C56';
+      const amberColor = getComputedStyle(document.documentElement).getPropertyValue('--color-amber').trim() || '#E8A33D';
+      const roseColor = getComputedStyle(document.documentElement).getPropertyValue('--color-rose').trim() || '#C1584A';
+      const softColor = getComputedStyle(document.documentElement).getPropertyValue('--color-ink-soft').trim() || '#4A5C58';
+
+      new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: data.monthlyTrend.map((r) => r.month),
+          datasets: [{
+            label: 'Appointments',
+            data: data.monthlyTrend.map((r) => r.total),
+            borderColor: tealColor,
+            backgroundColor: tealColor + '22',
+            tension: 0.35,
+            fill: true,
+          }],
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
+      });
+
+      new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+          labels: data.byStatus.map((r) => r.status),
+          datasets: [{
+            data: data.byStatus.map((r) => r.total),
+            backgroundColor: [tealColor, amberColor, '#34558B', roseColor],
+          }],
+        },
+      });
+
+      new Chart(document.getElementById('doctorChart'), {
+        type: 'bar',
+        data: {
+          labels: data.byDoctor.map((r) => r.full_name),
+          datasets: [{
+            label: 'Appointments',
+            data: data.byDoctor.map((r) => r.total),
+            backgroundColor: amberColor,
+            borderRadius: 6,
+          }],
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
+      });
+    })
+    .catch((e) => console.error('Analytics load failed', e));
+
+  // Simple tab switching for Doctors / Front Desk Staff sections
+  document.querySelectorAll('.tab-nav a').forEach((tab) => {
+    tab.addEventListener('click', (e) => {
+      document.querySelectorAll('.tab-nav a').forEach((t) => t.classList.remove('active'));
+      e.target.classList.add('active');
+    });
+  });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+
+<div class="form-wrapper wide">
+  <h2 style="margin-bottom: 4px;">Edit Profile</h2>
+  <p style="color: var(--color-ink-soft); margin-bottom: 24px; font-size: 0.9rem;">
+    <span class="badge-role"><%= currentUser.role %></span>
+  </p>
+
+  <form action="/profile" method="POST">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" name="full_name" id="full_name" value="<%= user.full_name %>" required />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" name="phone" id="phone" value="<%= user.phone || '' %>" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email (cannot be changed)</label>
+      <input type="email" value="<%= user.email %>" disabled style="opacity: 0.6;" />
+    </div>
+
+    <% if (currentUser.role === 'patient') { %>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date_of_birth">Date of Birth</label>
+          <input type="date" name="date_of_birth" id="date_of_birth" value="<%= extra.date_of_birth ? new Date(extra.date_of_birth).toISOString().slice(0,10) : '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select name="gender" id="gender">
+            <option value="">Select</option>
+            <option value="Male" <%= extra.gender === 'Male' ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= extra.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="Other" <%= extra.gender === 'Other' ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="blood_group">Blood Group</label>
+          <input type="text" name="blood_group" id="blood_group" value="<%= extra.blood_group || '' %>" placeholder="e.g. O+" />
+        </div>
+        <div class="form-group">
+          <label for="emergency_contact">Emergency Contact</label>
+          <input type="tel" name="emergency_contact" id="emergency_contact" value="<%= extra.emergency_contact || '' %>" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea name="address" id="address"><%= extra.address || '' %></textarea>
+      </div>
+    <% } %>
+
+    <% if (currentUser.role === 'doctor') { %>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="qualification">Qualification</label>
+          <input type="text" name="qualification" id="qualification" value="<%= extra.qualification || '' %>" />
+        </div>
+        <div class="form-group">
+          <label for="experience_years">Experience (years)</label>
+          <input type="number" name="experience_years" id="experience_years" value="<%= extra.experience_years || 0 %>" min="0" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="consultation_fee">Consultation Fee (₹)</label>
+        <input type="number" name="consultation_fee" id="consultation_fee" value="<%= extra.consultation_fee || 0 %>" min="0" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea name="bio" id="bio"><%= extra.bio || '' %></textarea>
+      </div>
+    <% } %>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+  </form>
+</div>
+
+<div class="form-wrapper wide" style="margin-top: 24px;">
+  <h3 style="margin-bottom: 4px;">🔒 Security</h3>
+  <p style="color: var(--color-ink-soft); margin-bottom: 20px; font-size: 0.9rem;">
+    Two-factor authentication sends a 6-digit code to your email every time you log in — extra security, one extra step.
+    <strong><%= user.two_factor_enabled ? 'Currently ON.' : 'Currently OFF.' %></strong>
+  </p>
+  <form action="/profile/two-factor" method="POST">
+    <input type="hidden" name="enabled" value="<%= user.two_factor_enabled ? 'off' : 'on' %>" />
+    <button type="submit" class="btn <%= user.two_factor_enabled ? 'btn-outline' : 'btn-accent' %>" style="width: 100%;">
+      <%= user.two_factor_enabled ? 'Turn Off Two-Factor Authentication' : 'Turn On Two-Factor Authentication' %>
+    </button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

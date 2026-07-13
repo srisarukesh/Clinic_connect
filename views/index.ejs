@@ -1,0 +1,226 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-eyebrow">// small clinics, simplified</span>
+      <h1>Booking appointments shouldn't need a phone call and a prayer.</h1>
+      <p class="lead">
+        <%= clinic.name %> lets patients book real slots online, and gives doctors
+        a simple digital record of every visit — no paper files, no double-bookings.
+      </p>
+      <div class="hero-actions">
+        <a href="/doctors" class="btn btn-primary">Find a Doctor</a>
+        <a href="/register" class="btn btn-outline">Create an Account</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h4 style="margin-bottom: 16px; font-size: 1rem; color: var(--color-ink-soft); font-family: var(--font-body); font-weight: 600;">
+        NEXT AVAILABLE SLOTS
+      </h4>
+      <div class="slot-preview"><span>Dr. Arun Kumar — General Physician</span><span>Tomorrow, 10:00 AM</span></div>
+      <div class="slot-preview"><span>Dr. Priya Sharma — Pediatrician</span><span>Tomorrow, 3:00 PM</span></div>
+      <div class="slot-preview"><span>Dr. Arun Kumar — General Physician</span><span>Day After, 10:00 AM</span></div>
+    </div>
+  </div>
+</section>
+
+<svg class="pulse-divider" viewBox="0 0 1120 48" preserveAspectRatio="none">
+  <path class="pulse-base" d="M0,24 L280,24 L310,4 L335,44 L360,24 L1120,24" />
+  <path class="pulse-travel" d="M0,24 L280,24 L310,4 L335,44 L360,24 L1120,24" />
+</svg>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>How it works</h2>
+      <p>Three steps from "I need a doctor" to "appointment confirmed."</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="step-number">STEP 01</span>
+        <h3>Pick a doctor</h3>
+        <p>Browse by specialization, experience, and consultation fee. No guesswork.</p>
+      </div>
+      <div class="card">
+        <span class="step-number">STEP 02</span>
+        <h3>Choose a real slot</h3>
+        <p>See only genuinely open times. Book it, and it's locked in immediately — no clashes.</p>
+      </div>
+      <div class="card">
+        <span class="step-number">STEP 03</span>
+        <h3>Get your records digitally</h3>
+        <p>After your visit, your diagnosis and prescription are saved to your account, always accessible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--color-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="container">
+    <div class="section-title">
+      <span class="hero-eyebrow">// <%= typeof doctorCount !== 'undefined' ? doctorCount : '10' %> specialists on our team</span>
+      <h2>Meet our doctors</h2>
+      <p>Board-qualified specialists across the conditions that matter most to your family.</p>
+    </div>
+    <div class="doctor-preview-grid">
+      <% if (typeof featuredDoctors !== 'undefined' && featuredDoctors.length > 0) { %>
+        <% featuredDoctors.forEach(doc => { %>
+          <div class="doctor-preview-card">
+            <div class="doctor-preview-avatar"><%= doc.full_name.split(' ').map(n => n[0]).join('').slice(0,2) %></div>
+            <div class="doctor-preview-name"><%= doc.full_name %></div>
+            <div class="doctor-preview-spec"><%= doc.specialization %></div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+    <div style="text-align: center; margin-top: 28px;">
+      <a href="/doctors" class="btn btn-outline">View All Doctors</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="container stats-grid">
+    <div class="stat-item">
+      <div class="stat-item-value">2,400+</div>
+      <div class="stat-item-label">Appointments booked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-value">98%</div>
+      <div class="stat-item-label">On-time consultations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-value">12</div>
+      <div class="stat-item-label">Specializations covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-value">4.8/5</div>
+      <div class="stat-item-label">Average patient rating</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why clinics choose <%= clinic.name %></h2>
+      <p>Everything a small clinic needs, without the enterprise-software price tag.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="feature-icon">🔒</div>
+        <h3>No double-bookings, ever</h3>
+        <p>Slots are locked the moment they're booked using database-level transaction safety — two patients can never claim the same appointment.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">📋</div>
+        <h3>Every visit, on record</h3>
+        <p>Diagnoses, medicines, and notes are saved against the patient's account permanently — no lost paper prescriptions.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">📧</div>
+        <h3>Automatic confirmations</h3>
+        <p>Patients get an instant email confirmation the moment they book, so nothing falls through the cracks.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🗓️</div>
+        <h3>Doctors control their own calendar</h3>
+        <p>Each doctor opens their own slots — the clinic doesn't need a separate person managing a shared calendar.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🧾</div>
+        <h3>Transparent consultation fees</h3>
+        <p>Fees are listed upfront on every doctor's profile — patients know exactly what to expect before booking.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Secure by default</h3>
+        <p>Passwords are hashed, sessions are protected, and only the patient and their doctor can see a health record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="pulse-divider" viewBox="0 0 1120 48" preserveAspectRatio="none">
+  <path class="pulse-base" d="M0,24 L400,24 L425,6 L450,42 L475,24 L1120,24" />
+  <path class="pulse-travel" d="M0,24 L400,24 L425,6 L450,42 L475,24 L1120,24" />
+</svg>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>What patients are saying</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">Booked a slot with Dr. Arun in under two minutes on my lunch break — no calling the reception three times to confirm.</p>
+        <p class="testimonial-author">— Kavya R., Avadi</p>
+      </div>
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">My son's pediatrician visits are all logged here now. I stopped carrying a physical prescription folder around.</p>
+        <p class="testimonial-author">— Suresh M., Ambattur</p>
+      </div>
+      <div class="card testimonial-card">
+        <p class="testimonial-quote">As a clinic owner, this replaced our register-book scheduling. Setup took an afternoon, patients picked it up immediately.</p>
+        <p class="testimonial-author">— Dr. Priya Sharma, Pediatrician</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="background: var(--color-white); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Do I need to pay online while booking?</summary>
+        <p>No. <%= clinic.name %> only handles scheduling — consultation fees are paid directly at the clinic during your visit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I cancel or reschedule an appointment?</summary>
+        <p>Yes, go to your dashboard and cancel the appointment any time before your visit. To reschedule, cancel and book a new slot.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who can see my health records?</summary>
+        <p>Only you and the doctor who treated you can view a given prescription or diagnosis. Clinic admins manage doctor accounts but cannot view patient health data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a mobile app?</summary>
+        <p>Not yet — the website is fully responsive and works well on mobile browsers in the meantime.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <span class="hero-eyebrow">// we'd love to see you</span>
+      <h2>Visit our clinic</h2>
+      <p>Walk in during working hours, or book online first to skip the wait entirely.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>📍 Our Location</h3>
+        <p><%= clinic.address %></p>
+        <p style="color: var(--color-ink-soft); font-size: 0.85rem; margin-top: 8px;">Easily accessible by public transport, with parking available on-site.</p>
+      </div>
+      <div class="card">
+        <h3>📞 Talk to Us</h3>
+        <p><%= clinic.phone %></p>
+        <p style="color: var(--color-ink-soft); font-size: 0.85rem; margin-top: 8px;">Call for urgent queries, or to check same-day availability.</p>
+      </div>
+      <div class="card">
+        <h3>🕐 Clinic Hours</h3>
+        <p>Mon – Sat: 9:00 AM – 8:00 PM<br/>Sunday: 9:00 AM – 1:00 PM</p>
+        <p style="color: var(--color-ink-soft); font-size: 0.85rem; margin-top: 8px;">Extended evening slots available for working professionals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<section class="section" style="padding-bottom: 24px;">
+  <div class="container">
+    <div class="section-title">
+      <span class="hero-eyebrow">// <%= doctors.length %> specialists available</span>
+      <h2>Find your doctor</h2>
+      <p>All consultations are in-person at <%= clinic.name %>, <%= clinic.address %>. Fees are paid at the clinic — nothing to pay online.</p>
+    </div>
+
+    <!-- Feature 2: Search / filter doctors -->
+    <form method="GET" action="/doctors" class="card" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 28px;">
+      <div class="form-group" style="flex: 2; min-width: 200px; margin-bottom: 0;">
+        <label for="q">Search by name or specialization</label>
+        <input type="text" name="q" id="q" value="<%= filters.q %>" placeholder="e.g. Priya, Pediatrician..." />
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 180px; margin-bottom: 0;">
+        <label for="specialization">Specialization</label>
+        <select name="specialization" id="specialization">
+          <option value="">All specializations</option>
+          <% specializations.forEach(spec => { %>
+            <option value="<%= spec %>" <%= filters.specialization === spec ? 'selected' : '' %>><%= spec %></option>
+          <% }) %>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+      <% if (filters.q || filters.specialization) { %>
+        <a href="/doctors" class="btn btn-outline">Clear</a>
+      <% } %>
+    </form>
+
+    <% if (doctors.length === 0) { %>
+      <p style="text-align: center; color: var(--color-ink-soft);">No doctors match your search. Try different keywords or clear filters.</p>
+    <% } %>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <% doctors.forEach(doc => { %>
+        <div class="doctor-card">
+          <div class="doctor-avatar"><%= doc.full_name.split(' ').map(n => n[0]).join('').slice(0,2) %></div>
+          <div class="doctor-info" style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <span class="tag"><%= doc.specialization %></span>
+                <h3><%= doc.full_name %></h3>
+              </div>
+              <% if (doc.review_count > 0) { %>
+                <span class="rating-badge">★ <%= doc.avg_rating %> <span style="color: var(--color-ink-soft); font-weight: 500;">(<%= doc.review_count %> review<%= doc.review_count == 1 ? '' : 's' %>)</span></span>
+              <% } else { %>
+                <span class="rating-badge" style="color: var(--color-ink-soft);">No reviews yet</span>
+              <% } %>
+            </div>
+            <p style="color: var(--color-ink-soft); margin: 4px 0;"><%= doc.qualification %> &middot; <%= doc.experience_years %> years experience</p>
+            <p style="margin: 8px 0;"><%= doc.bio %></p>
+            <div class="doctor-card-footer">
+              <span class="fee">Consultation fee: ₹<%= doc.consultation_fee %></span>
+              <% if (currentUser && currentUser.role === 'patient') { %>
+                <a href="/appointments/book/<%= doc.id %>" class="btn btn-accent btn-sm">Book Appointment</a>
+              <% } else if (!currentUser) { %>
+                <a href="/login" class="btn btn-outline btn-sm">Log in to Book</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 8px;">
+  <div class="container">
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: var(--color-mint-100); border: none;">
+      <div>
+        <h3 style="margin-bottom: 4px;">Don't see the specialist you need?</h3>
+        <p style="color: var(--color-ink-soft); margin: 0;">Call the clinic directly and our staff will help you find the right doctor.</p>
+      </div>
+      <a href="tel:<%= clinic.phone %>" class="btn btn-primary"><%= clinic.phone %></a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

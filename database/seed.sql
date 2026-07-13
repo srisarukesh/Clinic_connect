@@ -1,0 +1,12 @@
+-- ClinicConnect no longer needs this file for seeding.
+--
+-- database/seedUsers.js now creates EVERYTHING: 10 doctors (with proper bcrypt
+-- password hashing), an admin account, a demo patient, and open appointment
+-- slots for every doctor across the next few days.
+--
+-- Just run:
+--   node database/seedUsers.js
+--
+-- This file is kept only so old setup notes that reference it don't 404.
+-- It intentionally does nothing.
+SELECT 1;
